@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Churn Predictor</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- CSS Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <span class="logo-icon">📊</span>
+                <h1>Churn<span>Pulse</span></h1>
+            </div>
+            <p class="subtitle">Predict customer churn instantly using machine learning</p>
+        </header>
+
+        <!-- Main Grid -->
+        <main class="app-grid">
+            <!-- Form Section -->
+            <section class="card form-card">
+                <h2 class="card-title">Customer Metrics</h2>
+                <form id="predictor-form">
+                    
+                    <!-- Numerical Fields Grid -->
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="Age">Age (years)</label>
+                            <input type="number" id="Age" name="Age" min="18" max="100" value="40" required>
+                            <span class="input-desc">Customer's age</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="Tenure">Tenure (months)</label>
+                            <input type="number" id="Tenure" name="Tenure" min="0" max="60" value="24" required>
+                            <span class="input-desc">Duration of subscription</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="Usage Frequency">Usage Frequency</label>
+                            <input type="number" id="Usage Frequency" name="Usage Frequency" min="1" max="30" value="15" required>
+                            <span class="input-desc">Uses per month</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="Support Calls">Support Calls</label>
+                            <input type="number" id="Support Calls" name="Support Calls" min="0" max="10" value="2" required>
+                            <span class="input-desc">Calls in last month</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="Payment Delay">Payment Delay (days)</label>
+                            <input type="number" id="Payment Delay" name="Payment Delay" min="0" max="30" value="2" required>
+                            <span class="input-desc">Accumulated payment delay</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="Total Spend">Total Spend ($)</label>
+                            <input type="number" id="Total Spend" name="Total Spend" min="0" max="1000" value="500" required>
+                            <span class="input-desc">Total spending history</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="Last Interaction">Last Interaction (days ago)</label>
+                            <input type="number" id="Last Interaction" name="Last Interaction" min="1" max="30" value="10" required>
+                            <span class="input-desc">Days since last contact</span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="Gender">Gender</label>
+                            <select id="Gender" name="Gender" required>
+                                <option value="Female">Female</option>
+                                <option value="Male" selected>Male</option>
+                            </select>
+                            <span class="input-desc">Customer's gender</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="Subscription Type">Subscription Type</label>
+                            <select id="Subscription Type" name="Subscription Type" required>
+                                <option value="Basic">Basic</option>
+                                <option value="Standard" selected>Standard</option>
+                                <option value="Premium">Premium</option>
+                            </select>
+                            <span class="input-desc">Tier tier</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="Contract Length">Contract Length</label>
+                            <select id="Contract Length" name="Contract Length" required>
+                                <option value="Monthly">Monthly</option>
+                                <option value="Quarterly">Quarterly</option>
+                                <option value="Annual" selected>Annual</option>
+                            </select>
+                            <span class="input-desc">Billing cycle type</span>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" id="submit-btn">
+                        <span>Calculate Churn Risk</span>
+                        <div class="loader hidden" id="btn-loader"></div>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Results Section -->
+            <section class="card result-card empty-state" id="result-section">
+                <!-- Initial State -->
+                <div class="result-placeholder" id="placeholder-content">
+                    <div class="placeholder-icon">🔮</div>
+                    <h3>Ready for Prediction</h3>
+                    <p>Adjust the customer parameters on the left and click the button to evaluate the churn risk score.</p>
+                </div>
+
+                <!-- Result Content (Hidden Initially) -->
+                <div class="result-content hidden" id="result-content">
+                    <h2 class="card-title">Prediction Result</h2>
+                    
+                    <div class="gauge-container">
+                        <div class="circular-progress" id="probability-gauge">
+                            <span class="progress-value" id="probability-text">0%</span>
+                        </div>
+                        <span class="gauge-label">Churn Probability</span>
+                    </div>
+
+                    <div class="status-badge" id="risk-badge">
+                        <span id="risk-text">Calculating...</span>
+                    </div>
+
+                    <div class="recommendations" id="recommendations-box">
+                        <h4>Recommended Action</h4>
+                        <p id="recommendation-text">No action required.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+        
+        <!-- Footer -->
+        <footer class="app-footer-bar">
+            <p>Customer Churn Predictor &copy; 2026. Built with Flask, Random Forest & Vanilla JS.</p>
+        </footer>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

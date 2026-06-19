@@ -1,0 +1,423 @@
+/* CSS variables for consistent premium coloring */
+:root {
+    --primary: hsl(245, 75%, 60%);
+    --primary-hover: hsl(245, 75%, 50%);
+    --primary-light: hsl(245, 75%, 95%);
+    --success: hsl(150, 75%, 40%);
+    --success-light: hsl(150, 75%, 95%);
+    --danger: hsl(350, 80%, 55%);
+    --danger-light: hsl(350, 80%, 96%);
+    
+    --bg-app: linear-gradient(135deg, hsl(220, 35%, 97%) 0%, hsl(220, 20%, 92%) 100%);
+    --bg-card: hsl(0, 0%, 100%);
+    --text-main: hsl(220, 40%, 15%);
+    --text-muted: hsl(220, 15%, 45%);
+    --text-light: hsl(220, 10%, 65%);
+    --border: hsl(220, 20%, 90%);
+    --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.08), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    
+    --radius-lg: 18px;
+    --radius-md: 10px;
+    --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Reset and base styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg-app);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 2rem 1rem;
+    line-height: 1.5;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 1100px;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+/* Header styling */
+.app-header {
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+
+.logo-icon {
+    font-size: 2.2rem;
+}
+
+.logo h1 {
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    color: var(--text-main);
+}
+
+.logo h1 span {
+    color: var(--primary);
+}
+
+.subtitle {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    font-weight: 400;
+}
+
+/* Layout Grid */
+.app-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 2rem;
+    align-items: start;
+}
+
+@media (max-width: 900px) {
+    .app-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Card layout */
+.card {
+    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-lg);
+    padding: 2.2rem;
+    transition: var(--transition);
+}
+
+.card-title {
+    font-size: 1.35rem;
+    font-weight: 600;
+    margin-bottom: 1.8rem;
+    letter-spacing: -0.3px;
+    border-bottom: 2px solid var(--border);
+    padding-bottom: 0.75rem;
+    color: var(--text-main);
+}
+
+/* Form Styling */
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+@media (max-width: 600px) {
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.form-group label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-main);
+}
+
+.form-group input,
+.form-group select {
+    font-family: inherit;
+    font-size: 0.95rem;
+    padding: 0.75rem 1rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    background-color: var(--bg-app);
+    color: var(--text-main);
+    outline: none;
+    transition: var(--transition);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+    background-color: #fff;
+}
+
+.input-desc {
+    font-size: 0.75rem;
+    color: var(--text-light);
+}
+
+/* Button styling */
+.btn {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: inherit;
+    font-weight: 600;
+    font-size: 1.05rem;
+    padding: 0.95rem 1.5rem;
+    border-radius: var(--radius-md);
+    border: none;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(99, 102, 241, 0.25);
+}
+
+.btn-primary:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(99, 102, 241, 0.35);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* Loader animation */
+.loader {
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #fff;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* Results Card styling */
+.result-card {
+    min-height: 480px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    transition: var(--transition);
+}
+
+.result-card.empty-state {
+    background-color: rgba(255, 255, 255, 0.6);
+    border-style: dashed;
+    border-width: 2px;
+}
+
+.result-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    max-width: 320px;
+}
+
+.placeholder-icon {
+    font-size: 3.5rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+.result-placeholder h3 {
+    font-size: 1.25rem;
+    font-weight: 600;
+}
+
+.result-placeholder p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* Result Content loaded state */
+.result-content {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: fadeIn 0.4s ease-out forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.result-content .card-title {
+    width: 100%;
+}
+
+/* Circular Gauge */
+.gauge-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.8rem;
+    margin-bottom: 2rem;
+}
+
+.circular-progress {
+    position: relative;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: conic-gradient(var(--primary) 0deg, var(--border) 0deg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.05);
+    transition: var(--transition);
+}
+
+.circular-progress::before {
+    content: "";
+    position: absolute;
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    background-color: var(--bg-card);
+}
+
+.progress-value {
+    position: relative;
+    font-size: 2.1rem;
+    font-weight: 700;
+    color: var(--text-main);
+    z-index: 1;
+}
+
+.gauge-label {
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+/* Badges */
+.status-badge {
+    padding: 0.5rem 1.5rem;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 1.8rem;
+    display: inline-block;
+    box-shadow: var(--shadow-sm);
+}
+
+/* Recommendations Box */
+.recommendations {
+    width: 100%;
+    padding: 1.25rem;
+    border-radius: var(--radius-md);
+    text-align: left;
+    border: 1px solid var(--border);
+    transition: var(--transition);
+}
+
+.recommendations h4 {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+}
+
+.recommendations p {
+    font-size: 0.9rem;
+    line-height: 1.45;
+}
+
+/* Low Risk Theme */
+.risk-low {
+    background-color: var(--success-light) !important;
+    border-color: rgba(16, 185, 129, 0.2) !important;
+}
+
+.risk-low #probability-gauge {
+    background: conic-gradient(var(--success) var(--degrees), var(--border) 0deg);
+}
+
+.risk-low #probability-text {
+    color: var(--success);
+}
+
+.risk-low #risk-badge {
+    background-color: var(--success);
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(16, 185, 129, 0.2);
+}
+
+.risk-low .recommendations {
+    background-color: rgba(16, 185, 129, 0.05);
+    border-color: rgba(16, 185, 129, 0.15);
+    color: hsl(150, 75%, 25%);
+}
+
+/* High Risk Theme */
+.risk-high {
+    background-color: var(--danger-light) !important;
+    border-color: rgba(239, 68, 68, 0.2) !important;
+}
+
+.risk-high #probability-gauge {
+    background: conic-gradient(var(--danger) var(--degrees), var(--border) 0deg);
+}
+
+.risk-high #probability-text {
+    color: var(--danger);
+}
+
+.risk-high #risk-badge {
+    background-color: var(--danger);
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(239, 68, 68, 0.2);
+}
+
+.risk-high .recommendations {
+    background-color: rgba(239, 68, 68, 0.05);
+    border-color: rgba(239, 68, 68, 0.15);
+    color: hsl(350, 75%, 30%);
+}
+
+/* Footer Styling */
+.app-footer-bar {
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--text-light);
+    margin-top: 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--border);
+}
